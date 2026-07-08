@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thought Displacement Meditation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(22, 29, 49, 0.7);
+            --accent-gold: #dfb76c;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(223, 183, 108, 0.2);
+            --gradient-accent: linear-gradient(135deg, #dfb76c 0%, #b8934a 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(223, 183, 108, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(223, 183, 108, 0.03) 0%, transparent 50%);
+        }
+
+        /* Hero Image Section */
+        .hero {
+            position: relative;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            overflow: hidden;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65; /* Increased visibility */
+            z-index: 1;
+            filter: contrast(1.1) brightness(0.85);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.2) 0%, rgba(11, 15, 25, 0.8) 70%, var(--bg-color) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 850px;
+            background: rgba(11, 15, 25, 0.65);
+            padding: 35px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .hero .author {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 60px 20px 80px 20px;
+        }
+
+        /* Core Questions */
+        .questions-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 2px;
+            background: var(--gradient-accent);
+            margin: 12px auto 0 auto;
+        }
+
+        .questions-intro {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .q-box {
+            background: rgba(11, 15, 25, 0.5);
+            border-left: 3px solid var(--accent-gold);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .q-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .q-box h4 {
+            color: var(--accent-gold);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        /* Benefits Dashboard Grid */
+        .benefits-section {
+            margin-bottom: 60px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: rgba(22, 29, 49, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .benefit-card.psychological { border-top: 4px solid #4a90e2; }
+        .benefit-card.spiritual { border-top: 4px solid var(--accent-gold); }
+
+        .benefit-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .benefit-card.psychological h3 { color: #6ba4e8; }
+        .benefit-card.spiritual h3 { color: var(--accent-gold); }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: #e5e7eb;
+        }
+
+        .benefit-list strong {
+            color: #fff;
+            display: inline;
+        }
+
+        /* Steps Timeline */
+        .timeline {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-gold) 0%, rgba(223, 183, 108, 0.1) 100%);
+        }
+
+        .step-card {
+            position: relative;
+            margin-left: 80px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: rgba(223, 183, 108, 0.3);
+            transform: translateX(5px);
+        }
+
+        .step-marker {
+            position: absolute;
+            left: -65px;
+            top: 28px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-gold);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .step-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .realization-box {
+            background: rgba(223, 183, 108, 0.06);
+            border-radius: 6px;
+            padding: 15px 20px;
+            border-left: 2px dashed rgba(223, 183, 108, 0.4);
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .realization-box strong {
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Ultimate Realization Section */
+        .ultimate-card {
+            background: linear-gradient(145deg, rgba(22, 29, 49, 0.95) 0%, rgba(14, 20, 35, 0.95) 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 45px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .ultimate-card::before {
+            content: '✦';
+            display: block;
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .realization-block {
+            margin-bottom: 30px;
+        }
+
+        .realization-block h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+        }
+
+        .divine-view {
+            font-size: 1.3rem !important;
+            color: #fff !important;
+            font-style: italic;
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+            margin-top: 25px !important;
+        }
+
+        /* Media Queries for Mobile/Tablet Response */
+        @media (max-width: 768px) {
+            .hero { min-height: 55vh; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero .author { font-size: 1rem; }
+            .hero-content { padding: 20px; }
+
+            .questions-grid, .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .timeline::before { left: 15px; }
+            .step-card { margin-left: 45px; padding: 20px; }
+            .step-marker {
+                left: -42px;
+                width: 26px;
+                height: 26px;
+                font-size: 0.75rem;
+                top: 22px;
+            }
+            .ultimate-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Header Background -->
+    <div class="hero">
+        <img class="hero-img" src="https://live.staticflickr.com/65535/54634290288_2cf464b323_c.jpg" alt="Cosmic Space Displacement Alignment View">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Thought Displacement Meditation</h1>
+            <p class="author">By Br. Ayrish Jose, OFM Cap.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Core Reflection Questions Card -->
+        <section class="questions-card">
+            <h2 class="section-title">The Core Reflection Questions</h2>
+            <p class="questions-intro">Throughout this meditation, you will repeatedly return to these four deeply reflective inquiries:</p>
+            
+            <div class="questions-grid">
+                <div class="q-box">
+                    <h4>1. Where are you now?</h4>
+                    <p>Consider your specific place, time, year, and era.</p>
+                </div>
+                <div class="q-box">
+                    <h4>2. Who brought this thought to you?</h4>
+                    <p>Trace back the immediate carrier or catalyst of the thought.</p>
+                </div>
+                <div class="q-box">
+                    <h4>3. Who is the founder of this thought?</h4>
+                    <p>Examine the origin or ultimate creator of this mental premise.</p>
+                </div>
+                <div class="q-box">
+                    <h4>4. How is it influencing you?</h4>
+                    <p>Identify the connected emotion or immediate situation it brings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Dashboard Section -->
+        <section class="benefits-section">
+            <h2 class="section-title">Potential Insights & Benefits</h2>
+            <div class="benefits-grid">
+                
+                <!-- Psychological Card -->
+                <div class="benefit-card psychological">
+                    <h3>🧠 Psychological Benefits</h3>
+                    <ul class="benefit-list">
+                        <li><strong>Promotes Cognitive Defusion:</strong> Stepping backwards structurally to an atmospheric scale allows you to see thoughts as temporary passing mental events rather than urgent, absolute realities.</li>
+                        <li><strong>Reduces Rumination & Anxiety:</strong> Forcing your brain to process the scales of the solar system and space instantly shrinks the perceived magnitude and threat level of immediate personal stressors.</li>
+                        <li><strong>Enhances Cognitive Flexibility:</strong> Actively dismantling absolute mental certainty softens psychological stubbornness and broadens dynamic problem-solving capacity.</li>
+                    </ul>
+                </div>
+
+                <!-- Spiritual Card -->
+                <div class="benefit-card spiritual">
+                    <h3>🕊️ Spiritual Benefits</h3>
+                    <ul class="benefit-list">
+                        <li><strong>Cultivates True Humility:</strong> Safely strips away egoistic pride by shifting awareness outside the parameters of the created universe, recognizing our minuscule position.</li>
+                        <li><strong>Affirms Radical Divine Value:</strong> Guards against existential insignificance by anchoring you in the truth that you are uniquely and deliberately willed into existence by the Creator.</li>
+                        <li><strong>Aligns with the Divine View:</strong> Moves your perspective away from isolated fragility to align with God's sovereignty, recognizing Him both outside the universe and intimately near.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Meditation Steps Timeline -->
+        <section class="timeline">
+            <h2 class="section-title" style="margin-bottom: 40px;">The Meditation Steps</h2>
+
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-marker">1</div>
+                <h3 class="step-title">Selection</h3>
+                <p>Select any specific thought that is currently occupying your mind. Begin by asking yourself the four Core Reflection Questions listed above.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-marker">2</div>
+                <h3 class="step-title">Micro Perspective</h3>
+                <p>Examine the thought exactly where you are right now. Acknowledge its immediate weight and presence in your current environment.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-marker">3</div>
+                <h3 class="step-title">National Perspective (The Nation)</h3>
+                <p>Displace your thought. Imaginatively and virtually place yourself in a bird's-eye view over your entire <strong>nation</strong>. Re-examine your thought by asking the Core Reflection Questions from this higher vantage point.</p>
+                <div class="realization-box">
+                    <strong>Realization:</strong> Remember that your thought is heavily biased by the specific place you are physically in, and its absolute certainty begins to fade.
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step-card">
+                <div class="step-marker">4</div>
+                <h3 class="step-title">Global Perspective (The Earth)</h3>
+                <p>Displace your perspective further. Move outward until you have a bird's-eye view of the entire <strong>Earth</strong>. Ask the Core Reflection Questions again.</p>
+                <div class="realization-box">
+                    <strong>Realization:</strong> Recognize that from a global view, the absolute importance of this thought becomes very small.
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step-card">
+                <div class="step-marker">5</div>
+                <h3 class="step-title">Planetary Perspective (The Solar System)</h3>
+                <p>Expand your consciousness further. View yourself and your thought from a bird's-eye view of the <strong>Solar System</strong>. Ask the Core Reflection Questions again.</p>
+                <div class="realization-box">
+                    <strong>Realization:</strong> Notice that the absolute weight of this thought is now exceptionally diminished.
+                </div>
+            </div>
+
+            <!-- Step 6 & 7 -->
+            <div class="step-card">
+                <div class="step-marker">6</div>
+                <h3 class="step-title">Cosmic Perspective (The Galaxy)</h3>
+                <p>Step out even further until you are looking down at the vastness of the <strong>Galaxy</strong>. Ask the Core Reflection Questions one more time.</p>
+                <div class="realization-box">
+                    <strong>Realization:</strong> Comprehend that your thought is deeply tied to a microscopic point in space and time; its absolute necessity is almost entirely gone.
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="step-card">
+                <div class="step-marker">8</div>
+                <h3 class="step-title">Transcendent Perspective (Outside the Universe)</h3>
+                <p>Finally, position your awareness completely <strong>outside of this created universe</strong>. Look back and contemplate how truly negligible this thought and its perceived objectivity are.</p>
+            </div>
+        </section>
+
+        <!-- The Ultimate Realization -->
+        <section class="ultimate-card">
+            <h2 class="section-title">The Ultimate Realization</h2>
+            
+            <div class="realization-block">
+                <h3>Humility in Perspective</h3>
+                <p>The ideas we ponder over and over can easily be flawed or limited because we are analyzing them from a completely minuscule, temporary position. Recognizing this allows our mental stubbornness to dissolve. The objectivity we claim is only valid for our tiny corner of time and space.</p>
+            </div>
+
+            <div class="realization-block">
+                <h3>Infinite Value</h3>
+                <p>Yet, despite being so small, your thought and your life are immensely valuable. Why? Because <strong>the Creator</strong> willed you to exist in exactly that time and that place.</p>
+            </div>
+
+            <div class="realization-block">
+                <h3>The Divine View</h3>
+                <p class="divine-view">Therefore, be profoundly humble, yet completely joyful in this present moment. Shift your perspective to see everything through the eyes of God. He is deeply present with you in your physical space, yet He also reigns sovereignly outside of the entire universe where you just displaced your mind.</p>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
